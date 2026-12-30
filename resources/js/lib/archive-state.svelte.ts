@@ -1,0 +1,211 @@
+import {
+    MAX_YEAR,
+    MIN_YEAR,
+    dj,
+    getInitialShow,
+    getShowForYear,
+} from '@/data/broadcasts';
+import type { BroadcastDj, BroadcastShow } from '@/types/radio';
+
+export const NAV_ITEMS = [
+    { label: 'Now Playing', icon: 'note', target: 'now-playing' },
+    { label: 'All Broadcasts', icon: 'tower', target: 'broadcast-log' },
+    { label: 'Stations & Tapes', icon: 'cassette', target: 'now-playing' },
+    { label: 'Tuning by Era (1989–2011)', icon: 'dial', target: 'era-tuner' },
+    { label: 'About / DJ Bio', icon: 'info', target: 'now-playing' },
+    { label: 'Saved Shows', icon: 'bookmark', target: 'broadcast-log' },
+] as const;
+
+export type NavLabel = (typeof NAV_ITEMS)[number]['label'];
+
+export function parseDuration(duration: string): number {
+    return duration
+        .split(':')
+        .map((part) => Number.parseInt(part, 10) || 0)
+        .reduce((total, part) => total * 60 + part, 0);
+}
+
+export function formatClock(seconds: number): string {
+    const safeSeconds = Math.max(0, Math.floor(seconds));
+    const hours = Math.floor(safeSeconds / 3600);
+    const minutes = Math.floor((safeSeconds % 3600) / 60);
+    const secs = safeSeconds % 60;
+
+    return [hours, minutes, secs]
+        .map((part) => String(part).padStart(2, '0'))
+        .join(':');
+}
+
+export function getSelectedYear(tunerYear: number): number {
+    return Math.min(MAX_YEAR, Math.max(MIN_YEAR, Math.floor(tunerYear)));
+}
+
+function getCurrentTrackIndex(show: BroadcastShow): number {
+    const foundIndex = show.tracks.findIndex((track) => track.isCurrent);
+
+    return foundIndex === -1 ? 0 : foundIndex;
+}
+
+function getTrackStartSeconds(show: BroadcastShow, trackIndex: number): number {
+    const durations = show.tracks.map((track) => parseDuration(track.duration));
+    const totalTrackSeconds = durations.reduce((sum, value) => sum + value, 0);
+    const before = durations
+        .slice(0, trackIndex)
+        .reduce((sum, value) => sum + value, 0);
+
+    if (totalTrackSeconds === 0) {
+        return 0;
+    }
+
+    return Math.round((before / totalTrackSeconds) * show.totalSeconds);
+}
+
+export class ArchiveState {
+    dj: BroadcastDj = dj;
+
+    tunerYear = $state(getInitialShow().year);
+    isPlaying = $state(false);
+    elapsedSeconds = $state(getInitialShow().elapsedSeconds);
+    volume = $state(0.8);
+    isMuted = $state(false);
+    isFavorite = $state(false);
+    isShuffled = $state(false);
+    isRepeat = $state(false);
+    activeTrackIndex = $state(getCurrentTrackIndex(getInitialShow()));
+    searchQuery = $state('');
+    activeNav = $state<NavLabel>('Now Playing');
+    isQueueOpen = $state(false);
+
+    selectedYear = $derived(getSelectedYear(this.tunerYear));
+    show = $derived(getShowForYear(this.selectedYear));
+    tracks = $derived(
+        this.show.tracks.map((track, trackIndex) => ({
+            ...track,
+            isCurrent: trackIndex === this.activeTrackIndex,
+            sourceIndex: trackIndex,
+        })),
+    );
+    filteredTracks = $derived.by(() => {
+        const query = this.searchQuery.trim().toLowerCase();
+
+        if (query === '') {
+            return this.tracks;
+        }
+
+        return this.tracks.filter((track) =>
+            `${track.title} ${track.station} ${track.date}`
+                .toLowerCase()
+                .includes(query),
+        );
+    });
+    elapsedClock = $derived(formatClock(this.elapsedSeconds));
+    totalClock = $derived(formatClock(this.show.totalSeconds));
+    progressPercent = $derived(
+        this.show.totalSeconds > 0
+            ? Math.min(
+                  100,
+                  (this.elapsedSeconds / this.show.totalSeconds) * 100,
+              )
+            : 0,
+    );
+
+    private loadShow(year: number) {
+        const nextShow = getShowForYear(year);
+
+        this.elapsedSeconds = nextShow.elapsedSeconds;
+        this.activeTrackIndex = getCurrentTrackIndex(nextShow);
+    }
+
+    setTunerYear(nextYear: number) {
+        const clamped = Math.min(MAX_YEAR, Math.max(MIN_YEAR, nextYear));
+        const previousYear = this.selectedYear;
+
+        this.tunerYear = clamped;
+
+        if (getSelectedYear(clamped) !== previousYear) {
+            this.loadShow(getSelectedYear(clamped));
+        }
+    }
+
+    togglePlay = () => {
+        this.isPlaying = !this.isPlaying;
+    };
+
+    tick() {
+        if (this.elapsedSeconds >= this.show.totalSeconds) {
+            this.elapsedSeconds = 0;
+
+            return;
+        }
+
+        this.elapsedSeconds += 1;
+    }
+
+    seek(seconds: number) {
+        this.elapsedSeconds = Math.min(
+            this.show.totalSeconds,
+            Math.max(0, Math.round(seconds)),
+        );
+    }
+
+    selectTrack(trackIndex: number) {
+        const bounds = this.tracks.length;
+
+        if (bounds === 0) {
+            return;
+        }
+
+        this.activeTrackIndex = ((trackIndex % bounds) + bounds) % bounds;
+        this.elapsedSeconds = getTrackStartSeconds(
+            this.show,
+            this.activeTrackIndex,
+        );
+        this.isPlaying = true;
+    }
+
+    skipTrack(direction: 1 | -1) {
+        this.selectTrack(this.activeTrackIndex + direction);
+    }
+
+    setVolume(nextVolume: number) {
+        this.volume = Math.min(1, Math.max(0, nextVolume));
+
+        if (this.volume > 0) {
+            this.isMuted = false;
+        }
+    }
+
+    toggleMute = () => {
+        this.isMuted = !this.isMuted;
+    };
+
+    toggleFavorite = () => {
+        this.isFavorite = !this.isFavorite;
+    };
+
+    toggleShuffle = () => {
+        this.isShuffled = !this.isShuffled;
+    };
+
+    toggleRepeat = () => {
+        this.isRepeat = !this.isRepeat;
+    };
+
+    setActiveNav(label: NavLabel, target: string) {
+        this.activeNav = label;
+
+        if (typeof document !== 'undefined') {
+            document
+                .getElementById(target)
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    toggleQueue = () => {
+        this.isQueueOpen = !this.isQueueOpen;
+    };
+}
+
+export function createArchiveState(): ArchiveState {
+    return new ArchiveState();
+}
