@@ -7,11 +7,11 @@
     import { dj as djProfile } from '#lib/data/broadcasts.ts';
 
     const tracks: BackendTrack[] = [
-        { title: 'Season 1 - Episode 1', url: '/radio/s1e1.mp3', date: 'Nov 1, 2024', station: 'Orange Media Network, KBVR', isCurrent: true },
-        { title: 'Season 1 - Episode 2', url: '/radio/s1e2.mp3', date: 'Nov 8, 2024', station: 'Orange Media Network, KBVR', isCurrent: false },
-        { title: 'Season 1 - Episode 3', url: '/radio/s1e3.mp3', date: 'Nov 15, 2024', station: 'Orange Media Network, KBVR', isCurrent: false },
-        { title: 'Season 1 - Episode 4', url: '/radio/s1e4.mp3', date: 'Nov 22, 2024', station: 'Orange Media Network, KBVR', isCurrent: false },
-        { title: 'Season 1 - Episode 5', url: '/radio/s1e5.mp3', date: 'Nov 29, 2024', station: 'Orange Media Network, KBVR', isCurrent: false },
+        { title: 'Season 1 - Episode 1', url: 'https://radio-src.lesteuai.com/s1e1.mp3', date: 'Nov 1, 2024', station: 'Orange Media Network, KBVR', isCurrent: true },
+        { title: 'Season 1 - Episode 2', url: 'https://radio-src.lesteuai.com/s1e2.mp3', date: 'Nov 8, 2024', station: 'Orange Media Network, KBVR', isCurrent: false },
+        { title: 'Season 1 - Episode 3', url: 'https://radio-src.lesteuai.com/s1e3.mp3', date: 'Nov 15, 2024', station: 'Orange Media Network, KBVR', isCurrent: false },
+        { title: 'Season 1 - Episode 4', url: 'https://radio-src.lesteuai.com/s1e4.mp3', date: 'Nov 22, 2024', station: 'Orange Media Network, KBVR', isCurrent: false },
+        { title: 'Season 1 - Episode 5', url: 'https://radio-src.lesteuai.com/s1e5.mp3', date: 'Nov 29, 2024', station: 'Orange Media Network, KBVR', isCurrent: false },
     ];
 
     const defaultTrackIndex = 0;

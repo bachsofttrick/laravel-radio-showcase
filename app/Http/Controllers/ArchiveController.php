@@ -19,11 +19,11 @@ class ArchiveController extends Controller
      * @var array<int, array{title: string, file: string, date: string, station: string, isCurrent: bool}>
      */
     private const TRACKS = [
-        ['title' => 'Season 1 - Episode 1', 'file' => 'radio/s1e1.mp3', 'date' => 'Nov 1, 2024', 'station' => 'Orange Media Network, KBVR', 'isCurrent' => true],
-        ['title' => 'Season 1 - Episode 2', 'file' => 'radio/s1e2.mp3', 'date' => 'Nov 8, 2024', 'station' => 'Orange Media Network, KBVR', 'isCurrent' => false],
-        ['title' => 'Season 1 - Episode 3', 'file' => 'radio/s1e3.mp3', 'date' => 'Nov 15, 2024', 'station' => 'Orange Media Network, KBVR', 'isCurrent' => false],
-        ['title' => 'Season 1 - Episode 4', 'file' => 'radio/s1e4.mp3', 'date' => 'Nov 22, 2024', 'station' => 'Orange Media Network, KBVR', 'isCurrent' => false],
-        ['title' => 'Season 1 - Episode 5', 'file' => 'radio/s1e5.mp3', 'date' => 'Nov 29, 2024', 'station' => 'Orange Media Network, KBVR', 'isCurrent' => false],
+        ['title' => 'Season 1 - Episode 1', 'file' => 'https://radio-src.lesteuai.com/s1e1.mp3', 'date' => 'Nov 1, 2024', 'station' => 'Orange Media Network, KBVR', 'isCurrent' => true],
+        ['title' => 'Season 1 - Episode 2', 'file' => 'https://radio-src.lesteuai.com/s1e2.mp3', 'date' => 'Nov 8, 2024', 'station' => 'Orange Media Network, KBVR', 'isCurrent' => false],
+        ['title' => 'Season 1 - Episode 3', 'file' => 'https://radio-src.lesteuai.com/s1e3.mp3', 'date' => 'Nov 15, 2024', 'station' => 'Orange Media Network, KBVR', 'isCurrent' => false],
+        ['title' => 'Season 1 - Episode 4', 'file' => 'https://radio-src.lesteuai.com/s1e4.mp3', 'date' => 'Nov 22, 2024', 'station' => 'Orange Media Network, KBVR', 'isCurrent' => false],
+        ['title' => 'Season 1 - Episode 5', 'file' => 'https://radio-src.lesteuai.com/s1e5.mp3', 'date' => 'Nov 29, 2024', 'station' => 'Orange Media Network, KBVR', 'isCurrent' => false],
     ];
 
     public function index(Request $request): Response
@@ -31,7 +31,7 @@ class ArchiveController extends Controller
         $tracks = array_map(
             static fn (array $track): array => [
                 'title' => $track['title'],
-                'url' => route('radio.file', ['file' => basename($track['file'])]),
+                'url' => $track['file'],
                 'date' => $track['date'],
                 'station' => $track['station'],
                 'isCurrent' => $track['isCurrent'] ?? false,
