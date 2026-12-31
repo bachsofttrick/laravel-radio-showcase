@@ -5,6 +5,13 @@ export interface BroadcastTrack {
     station: string;
     duration: string;
     isCurrent: boolean;
+    url?: string;
+}
+
+export interface BackendTrack {
+    title: string;
+    url: string;
+    duration?: string;
 }
 
 export interface BroadcastDj {

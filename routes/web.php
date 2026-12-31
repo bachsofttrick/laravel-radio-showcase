@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ArchiveController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Archive')->name('home');
+Route::get('/', [ArchiveController::class, 'index'])->name('home');

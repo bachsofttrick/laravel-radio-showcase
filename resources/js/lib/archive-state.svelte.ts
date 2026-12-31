@@ -5,7 +5,7 @@ import {
     getInitialShow,
     getShowForYear,
 } from '@/data/broadcasts';
-import type { BroadcastDj, BroadcastShow } from '@/types/radio';
+import type { BackendTrack, BroadcastDj, BroadcastShow } from '@/types/radio';
 
 export const NAV_ITEMS = [
     { label: 'Now Playing', icon: 'note', target: 'now-playing' },
@@ -61,7 +61,8 @@ function getTrackStartSeconds(show: BroadcastShow, trackIndex: number): number {
 }
 
 export class ArchiveState {
-    dj: BroadcastDj = dj;
+    dj: BroadcastDj;
+    backendTracks = $state<BackendTrack[]>([]);
 
     tunerYear = $state(getInitialShow().year);
     isPlaying = $state(false);
@@ -76,14 +77,30 @@ export class ArchiveState {
     activeNav = $state<NavLabel>('Now Playing');
     isQueueOpen = $state(false);
 
+    constructor(tracks: BackendTrack[] = [], djProfile: BroadcastDj = dj) {
+        this.dj = djProfile;
+        this.backendTracks = tracks;
+    }
+
     selectedYear = $derived(getSelectedYear(this.tunerYear));
     show = $derived(getShowForYear(this.selectedYear));
     tracks = $derived(
-        this.show.tracks.map((track, trackIndex) => ({
-            ...track,
-            isCurrent: trackIndex === this.activeTrackIndex,
-            sourceIndex: trackIndex,
-        })),
+        this.backendTracks.length > 0
+            ? this.backendTracks.map((track, trackIndex) => ({
+                  index: `${String(trackIndex + 1).padStart(2, '0')}.`,
+                  title: track.title,
+                  date: this.show.date,
+                  station: this.show.station.replace(/\s+\d.*$/, ''),
+                  duration: track.duration ?? '00:00',
+                  isCurrent: trackIndex === this.activeTrackIndex,
+                  sourceIndex: trackIndex,
+                  url: track.url,
+              }))
+            : this.show.tracks.map((track, trackIndex) => ({
+                  ...track,
+                  isCurrent: trackIndex === this.activeTrackIndex,
+                  sourceIndex: trackIndex,
+              })),
     );
     filteredTracks = $derived.by(() => {
         const query = this.searchQuery.trim().toLowerCase();
@@ -206,6 +223,9 @@ export class ArchiveState {
     };
 }
 
-export function createArchiveState(): ArchiveState {
-    return new ArchiveState();
+export function createArchiveState(
+    tracks: BackendTrack[] = [],
+    djProfile?: BroadcastDj,
+): ArchiveState {
+    return new ArchiveState(tracks, djProfile);
 }
