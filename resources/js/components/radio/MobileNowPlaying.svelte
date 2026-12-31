@@ -66,7 +66,7 @@
                     <CassetteArt
                         station={archive.show.station}
                         title={archive.show.title}
-                        date={archive.show.date}
+                        date={archive.currentTrackDate}
                         size="lg"
                     />
                 </div>
@@ -85,7 +85,7 @@
                 <h1
                     class="line-clamp-2 text-[16px] leading-snug font-semibold text-primary"
                 >
-                    {archive.show.title} ({archive.show.date})
+                    {archive.show.title} ({archive.currentTrackDate})
                 </h1>
                 <p class="mt-0.5 truncate text-[13px] text-secondary">
                     DJ BPX · {archive.show.station}
@@ -250,7 +250,7 @@
                             Up Next
                         </p>
                         <h2 class="text-[15px] font-semibold text-primary">
-                            Broadcast Log · {archive.show.date}
+                            Broadcast Log · {archive.currentTrackDate}
                         </h2>
                     </div>
                     <button
