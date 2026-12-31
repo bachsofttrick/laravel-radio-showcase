@@ -3,12 +3,18 @@
     import DesktopShell from '@/components/radio/DesktopShell.svelte';
     import MobileNowPlaying from '@/components/radio/MobileNowPlaying.svelte';
     import { createArchiveState } from '@/lib/archive-state.svelte';
+    import { untrack } from 'svelte';
     import type { BackendTrack, BroadcastDj } from '@/types/radio';
 
     let { tracks = [], dj }: { tracks?: BackendTrack[]; dj?: BroadcastDj } =
         $props();
 
-    const archive = createArchiveState(tracks, dj);
+    // Read the page props once, without tracking them as dependencies.
+    // The archive state is initialized from these values and keeps its own state.
+    const archive = createArchiveState(
+        untrack(() => tracks),
+        untrack(() => dj),
+    );
 
     let audioEl: HTMLAudioElement | undefined;
 
