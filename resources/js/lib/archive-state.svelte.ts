@@ -86,14 +86,28 @@ export class ArchiveState {
     isFavorite = $state(false);
     isShuffled = $state(false);
     isRepeat = $state(false);
-    activeTrackIndex = $state(getCurrentTrackIndex(getInitialShow()));
+    activeTrackIndex = $state(0);
+    defaultTrackIndex = $state(0);
     searchQuery = $state('');
     activeNav = $state<NavLabel>('Now Playing');
     isQueueOpen = $state(false);
 
-    constructor(tracks: BackendTrack[] = [], djProfile: BroadcastDj = dj) {
+    constructor(
+        tracks: BackendTrack[] = [],
+        djProfile: BroadcastDj = dj,
+        defaultTrackIndex?: number,
+    ) {
         this.dj = djProfile;
         this.backendTracks = tracks;
+
+        const backendDefault = tracks.findIndex(
+            (track) => track.isCurrent === true,
+        );
+        this.defaultTrackIndex =
+            backendDefault !== -1
+                ? backendDefault
+                : (defaultTrackIndex ?? 0);
+        this.activeTrackIndex = this.defaultTrackIndex;
 
         tracks.forEach((track, index) => {
             if (track.duration) {
@@ -193,7 +207,10 @@ export class ArchiveState {
 
         this.elapsedSeconds = 0;
         this.pendingSeekSeconds = null;
-        this.activeTrackIndex = getCurrentTrackIndex(nextShow);
+        this.activeTrackIndex =
+            this.backendTracks.length > 0
+                ? this.defaultTrackIndex
+                : getCurrentTrackIndex(nextShow);
     }
 
     setTunerYear(nextYear: number) {
@@ -297,6 +314,7 @@ export class ArchiveState {
 export function createArchiveState(
     tracks: BackendTrack[] = [],
     djProfile?: BroadcastDj,
+    defaultTrackIndex?: number,
 ): ArchiveState {
-    return new ArchiveState(tracks, djProfile);
+    return new ArchiveState(tracks, djProfile, defaultTrackIndex);
 }

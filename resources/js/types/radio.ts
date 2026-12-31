@@ -14,6 +14,7 @@ export interface BackendTrack {
     duration?: string;
     date?: string;
     station?: string;
+    isCurrent?: boolean;
 }
 
 export interface BroadcastDj {
