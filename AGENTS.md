@@ -43,7 +43,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 ## Verification
 
-- End-to-end with browser at `localhost:8000`.
+- End-to-end with browser at `localhost:8000` for Laravel, `localhost:5173` for SPA version (usually).
 
 === boost rules ===
 

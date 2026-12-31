@@ -30,7 +30,16 @@
         }
 
         const url = archive.tracks[archive.activeTrackIndex]?.url;
-        if (url && audioEl.src !== url) {
+        if (!url) {
+            return;
+        }
+
+        const resolvedUrl =
+            typeof window !== 'undefined'
+                ? new URL(url, window.location.origin).href
+                : url;
+
+        if (audioEl.src !== resolvedUrl) {
             audioEl.src = url;
             audioEl.load();
             archive.setElapsed(0);
