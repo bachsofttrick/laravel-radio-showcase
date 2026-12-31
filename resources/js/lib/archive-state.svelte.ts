@@ -8,12 +8,10 @@ import {
 import type { BackendTrack, BroadcastDj, BroadcastShow } from '@/types/radio';
 
 export const NAV_ITEMS = [
-    { label: 'Now Playing', icon: 'note', target: 'now-playing' },
+    { label: 'Now Playing', icon: 'note', target: 'home' },
+    { label: 'Tuning', icon: 'dial', target: 'era-tuner' },
     { label: 'All Broadcasts', icon: 'tower', target: 'broadcast-log' },
-    { label: 'Stations & Tapes', icon: 'cassette', target: 'now-playing' },
-    { label: 'Tuning by Era (1989–2011)', icon: 'dial', target: 'era-tuner' },
     { label: 'About / DJ Bio', icon: 'info', target: 'now-playing' },
-    { label: 'Saved Shows', icon: 'bookmark', target: 'broadcast-log' },
 ] as const;
 
 export type NavLabel = (typeof NAV_ITEMS)[number]['label'];
@@ -172,6 +170,12 @@ export class ArchiveState {
     });
     currentTrack = $derived(
         this.tracks[this.activeTrackIndex] ?? this.tracks[0],
+    );
+    currentTrackDate = $derived(
+        this.currentTrack?.date ?? this.show.date,
+    );
+    displaySubtitle = $derived(
+        `DJ BPX · Live Mix · ${this.currentTrackDate}`,
     );
     totalSeconds = $derived(
         parseDuration(this.currentTrack?.duration ?? '00:00'),

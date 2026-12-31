@@ -144,7 +144,7 @@ export function getShowForYear(year: number): BroadcastShow {
             station: 'Orange Media Network, KBVR',
             date: 'Oct 14, 1997',
             year: 1997.8,
-            subtitle: 'DJ Marcus Vance · Live Mix & Call-ins · Oct 14, 1997',
+            subtitle: 'DJ BPX · Live Mix · Oct 14, 1997',
             description:
                 'Late-night analog broadcast featuring rare new wave imports, live Brooklyn listener call-ins, and uninterrupted reel-to-reel club transitions.',
             elapsedSeconds: 5080,
@@ -169,7 +169,7 @@ export function getShowForYear(year: number): BroadcastShow {
         station,
         date,
         year: year + 0.8,
-        subtitle: `DJ Marcus Vance · Live Mix & Call-ins · ${date}`,
+        subtitle: `DJ BPX · Live Mix · ${date}`,
         description: DESCRIPTIONS[seed % DESCRIPTIONS.length],
         elapsedSeconds,
         totalSeconds,

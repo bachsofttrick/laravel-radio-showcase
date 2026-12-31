@@ -26,7 +26,7 @@
                 <CassetteArt
                     station={archive.show.station}
                     title={archive.show.title}
-                    date={archive.show.date}
+                    date={archive.currentTrackDate}
                     size="md"
                 />
             </div>
@@ -54,7 +54,7 @@
                 </p>
 
                 <p class="mt-1 text-[12px] text-secondary">
-                    {archive.show.subtitle}
+                    {archive.displaySubtitle}
                 </p>
                 <p class="mt-2 line-clamp-2 text-[13px] text-secondary/90">
                     {archive.show.description}

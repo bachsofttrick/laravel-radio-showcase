@@ -23,7 +23,7 @@
 
     <div class="flex min-h-0 min-w-0 flex-col">
         <main class="min-h-0 flex-1 overflow-y-auto scrollbar-thin-dark">
-            <div class="mx-auto flex max-w-[1180px] flex-col gap-5 px-8 py-6">
+            <div id="home" class="mx-auto flex max-w-[1180px] flex-col gap-5 px-8 py-6">
                 <p class="text-[12px] text-muted">
                     Broadcast Archive
                     <span class="mx-1">›</span>
@@ -40,7 +40,7 @@
                             Orange Media Network
                         </h1>
                         <p class="mt-1 text-[13px] text-secondary">
-                            {archive.show.subtitle}
+                            {archive.displaySubtitle}
                         </p>
                     </div>
                     <div class="h-11 w-[72px] shrink-0" aria-hidden="true">
