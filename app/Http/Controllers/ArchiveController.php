@@ -38,7 +38,7 @@ class ArchiveController extends Controller
         return Inertia::render('Archive', [
             'tracks' => $tracks,
             'dj' => [
-                'name' => 'DJ Marcus Vance',
+                'name' => 'DJ BPX',
                 'isOnAir' => true,
                 'avatarUrl' => 'https://api.dicebear.com/9.x/avataaars/svg?seed=Marcus',
             ],

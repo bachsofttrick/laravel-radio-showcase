@@ -11,7 +11,7 @@
     let { archive }: { archive: ArchiveState } = $props();
 
     const tunerCaption = $derived(
-        `${archive.show.date.toUpperCase()} · ${archive.show.station.toUpperCase()}`,
+        `${archive.currentTrackDate.toUpperCase()} · ${archive.show.station.toUpperCase()}`,
     );
     const selectedYear = $derived(getSelectedYear(archive.tunerYear));
 </script>
@@ -56,7 +56,6 @@
                     <EraTuner
                         value={archive.tunerYear}
                         caption={tunerCaption}
-                        onChange={(year) => archive.setTunerYear(year)}
                     />
                 </section>
 

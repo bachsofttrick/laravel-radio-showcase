@@ -76,7 +76,6 @@
                 <EraTuner
                     compact
                     value={archive.tunerYear}
-                    onChange={(year) => archive.setTunerYear(year)}
                 />
             </div>
         {/if}
@@ -89,7 +88,7 @@
                     {archive.show.title} ({archive.show.date})
                 </h1>
                 <p class="mt-0.5 truncate text-[13px] text-secondary">
-                    DJ Marcus Vance · {archive.show.station}
+                    DJ BPX · {archive.show.station}
                 </p>
             </div>
             <div class="flex shrink-0 items-center gap-1">

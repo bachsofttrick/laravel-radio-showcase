@@ -5,12 +5,10 @@
         value,
         caption,
         compact = false,
-        onChange,
     }: {
         value: number;
         caption?: string;
         compact?: boolean;
-        onChange: (year: number) => void;
     } = $props();
 
     const desktopMajorYears = [1989, 1992, 1995, 1998, 2001, 2005, 2008, 2011];
@@ -59,114 +57,14 @@
     const compactNeedlePercent = $derived(
         Math.min(100, Math.max(0, ((value - 1992) / compactRange) * 100)),
     );
-    const railPadding = 16;
 
-    let railElement = $state<HTMLDivElement | null>(null);
-    let isDragging = $state(false);
-
-    function yearFromPointer(event: PointerEvent): number | null {
-        if (!railElement) {
-            return null;
-        }
-
-        const bounds = railElement.getBoundingClientRect();
-
-        if (bounds.width === 0) {
-            return null;
-        }
-
-        const usableWidth = Math.max(1, bounds.width - railPadding * 2);
-        const ratio = Math.min(
-            1,
-            Math.max(
-                0,
-                (event.clientX - bounds.left - railPadding) / usableWidth,
-            ),
-        );
-        const low = compact ? 1992 : MIN_YEAR;
-        const high = compact ? 2008 : MAX_YEAR;
-        const rawYear = low + ratio * (high - low);
-
-        return compact ? Math.round(rawYear) : rawYear;
-    }
-
-    function handlePointerDown(event: PointerEvent) {
-        isDragging = true;
-        (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-        const year = yearFromPointer(event);
-
-        if (year !== null) {
-            onChange(year);
-        }
-    }
-
-    function handlePointerMove(event: PointerEvent) {
-        if (!isDragging) {
-            return;
-        }
-
-        const year = yearFromPointer(event);
-
-        if (year !== null) {
-            onChange(year);
-        }
-    }
-
-    function handlePointerUp(event: PointerEvent) {
-        isDragging = false;
-
-        if (
-            event.currentTarget instanceof HTMLElement &&
-            event.currentTarget.hasPointerCapture(event.pointerId)
-        ) {
-            event.currentTarget.releasePointerCapture(event.pointerId);
-        }
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-        const step = event.shiftKey ? 5 : 1;
-
-        if (event.key === 'ArrowLeft') {
-            event.preventDefault();
-            onChange(Math.max(MIN_YEAR, Math.round(value) - step));
-        }
-
-        if (event.key === 'ArrowRight') {
-            event.preventDefault();
-            onChange(Math.min(MAX_YEAR, Math.round(value) + step));
-        }
-
-        if (event.key === 'Home') {
-            event.preventDefault();
-            onChange(MIN_YEAR);
-        }
-
-        if (event.key === 'End') {
-            event.preventDefault();
-            onChange(MAX_YEAR);
-        }
-    }
-
-    const activeYearLabel = $derived(String(Math.round(value)));
 </script>
 
 {#if compact}
     <div class="w-full select-none">
         <div
-            bind:this={railElement}
-            role="slider"
-            tabindex="0"
+            class="relative mx-1 h-12 touch-none"
             aria-label="Era tuner"
-            aria-valuemin={1992}
-            aria-valuemax={2008}
-            aria-valuenow={Math.round(value)}
-            aria-valuetext={activeYearLabel}
-            class="relative mx-1 h-12 cursor-ew-resize touch-none"
-            onpointerdown={handlePointerDown}
-            onpointermove={handlePointerMove}
-            onpointerup={handlePointerUp}
-            onpointercancel={handlePointerUp}
-            onkeydown={handleKeyDown}
         >
             <div
                 class="absolute inset-x-0 bottom-0 h-8 border-b border-t border-line bg-[#0d0d0d]"
@@ -207,20 +105,7 @@
 {:else}
     <div class="select-none">
         <div
-            bind:this={railElement}
-            role="slider"
-            tabindex="0"
-            aria-label="Era tuner, 1989 to 2011"
-            aria-valuemin={MIN_YEAR}
-            aria-valuemax={MAX_YEAR}
-            aria-valuenow={Math.round(value)}
-            aria-valuetext={activeYearLabel}
-            class="relative h-[88px] cursor-ew-resize touch-none overflow-hidden rounded-xl border border-line bg-[#0f0f0f] px-5 pb-7 shadow-[inset_0_2px_10px_rgba(0,0,0,0.7)] outline-none focus-visible:ring-2 focus-visible:ring-amber/70"
-            onpointerdown={handlePointerDown}
-            onpointermove={handlePointerMove}
-            onpointerup={handlePointerUp}
-            onpointercancel={handlePointerUp}
-            onkeydown={handleKeyDown}
+            class="relative h-[88px] touch-none overflow-hidden rounded-xl border border-line bg-[#0f0f0f] px-5 pb-7 shadow-[inset_0_2px_10px_rgba(0,0,0,0.7)]"
         >
             <div
                 class="absolute inset-x-0 bottom-0 h-[34px] border-t border-white/5 bg-gradient-to-b from-black/50 to-black/10"

@@ -4,7 +4,7 @@ export const MIN_YEAR = 1989;
 export const MAX_YEAR = 2011;
 
 export const dj: BroadcastDj = {
-    name: 'DJ Marcus Vance',
+    name: 'DJ BPX',
     isOnAir: true,
     avatarUrl: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Marcus',
 };
@@ -67,7 +67,7 @@ const CALLERS = [
 const SEED_TRACKS: BroadcastTrack[] = [
     {
         index: '01.',
-        title: 'Station ID & Intro · DJ Marcus Vance',
+        title: 'Station ID & Intro · DJ BPX',
         date: 'Oct 14, 1997',
         station: 'KBVR',
         duration: '02:15',
@@ -119,7 +119,7 @@ function buildTracks(
     const shortStation = station.replace(/\s+\d.*$/, '');
     const currentIndex = 1 + (seed % 3);
     const specs = [
-        ['02:15', 'Station ID & Intro · DJ Marcus Vance'],
+        ['02:15', 'Station ID & Intro · DJ BPX'],
         ['24:30', `${segment.genre} Set: ${segment.artists}`],
         ['32:45', `${showTitle} Live Mix (Current Segment)`],
         ['05:10', `Caller Request: ${caller}`],

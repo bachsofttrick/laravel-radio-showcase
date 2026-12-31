@@ -59,7 +59,7 @@ A fixed-viewport (`h-screen overflow-hidden`) CSS Grid / Flex shell divided into
 2. **Main Content Area (`flex-1 overflow-y-auto`, `--bg-app`, padding `24px 32px`):**
    * **Breadcrumb:** `Broadcast Archive > 1997 Metro FM` (`12px`, muted).
    * **Header Row:**
-     * Left: Main Title (`THE NIGHTFLY SESSIONS`) + Subtitle (`DJ Marcus Vance · Live Mix & Call-ins · Oct 14, 1997`).
+     * Left: Main Title (`THE NIGHTFLY SESSIONS`) + Subtitle (`DJ BPX · Live Mix & Call-ins · Oct 14, 1997`).
      * Right: Single mini **Analog VU Meter** widget (`~72px × 44px`).
    * **Analog Era Tuner (Timeline Scrubber):** Full-width dark recessed card containing vertical tick marks representing years from `1989` to `2011` (major labels: `1989`, `1992`, `1995`, `1998`, `2001`, `2005`, `2008`, `2011`). Includes a draggable/interactive glowing vertical amber needle positioned over the active year/date. Centered caption below: `OCTOBER 14, 1997 · METRO FM 104.5`.
    * **Hero "Now Playing" Card:** Elevated rounded card (`rounded-xl`, `bg-[#1E1E1E]`, `p-5`, border).
@@ -70,7 +70,7 @@ A fixed-viewport (`h-screen overflow-hidden`) CSS Grid / Flex shell divided into
      * Columns: `#` (right-aligned/fixed width), `Title`, `Broadcast Date`, `Station`, `Duration`.
      * Active/Playing Row (`03. The Nightfly Live Mix (Current Segment)`): Highlighted with subtle row background (`bg-[#252525]`) and a crisp white/amber `2px` left accent border.
 3. **Bottom Audio Player Bar (`h-[84px]` fixed, `--bg-sidebar`, top border):**
-   * **Left (`w-1/4`):** Mini cassette thumbnail (`48px`), Title (`Nightfly Sessions`), Artist (`DJ Marcus Vance`), Heart/Favorite toggle icon.
+   * **Left (`w-1/4`):** Mini cassette thumbnail (`48px`), Title (`Nightfly Sessions`), Artist (`DJ BPX`), Heart/Favorite toggle icon.
    * **Center (`w-2/4`):**
      * Top row: Transport controls (Shuffle, Previous, circular white Play/Pause button, Next, Repeat).
      * Bottom row: Progress scrubber bar (`01:24:40` — slider — `02:30:00`).
@@ -115,7 +115,7 @@ Use the following realistic data to populate the initial state:
 ```json
 {
   "dj": {
-    "name": "DJ Marcus Vance",
+    "name": "DJ BPX",
     "isOnAir": true,
     "avatarUrl": "https://api.dicebear.com/9.x/avataaars/svg?seed=Marcus"
   },
@@ -125,12 +125,12 @@ Use the following realistic data to populate the initial state:
     "station": "Metro FM 104.5",
     "date": "Oct 14, 1997",
     "year": 1997.8,
-    "subtitle": "DJ Marcus Vance · Live Mix & Call-ins · Oct 14, 1997",
+    "subtitle": "DJ BPX · Live Mix & Call-ins · Oct 14, 1997",
     "description": "Late-night analog broadcast featuring rare new wave imports, live Brooklyn listener call-ins, and uninterrupted reel-to-reel club transitions.",
     "elapsedSeconds": 5080,
     "totalSeconds": 9000,
     "tracks": [
-      { "index": "01.", "title": "Station ID & Intro · DJ Marcus Vance", "date": "Oct 14, 1997", "station": "Metro FM", "duration": "02:15", "isCurrent": false },
+      { "index": "01.", "title": "Station ID & Intro · DJ BPX", "date": "Oct 14, 1997", "station": "Metro FM", "duration": "02:15", "isCurrent": false },
       { "index": "02.", "title": "New Wave Set: The Clash, New Order", "date": "Oct 14, 1997", "station": "Metro FM", "duration": "24:30", "isCurrent": false },
       { "index": "03.", "title": "The Nightfly Live Mix (Current Segment)", "date": "Oct 14, 1997", "station": "Metro FM", "duration": "32:45", "isCurrent": true },
       { "index": "04.", "title": "Caller Request: Sarah from Brooklyn", "date": "Oct 14, 1997", "station": "Metro FM", "duration": "05:10", "isCurrent": false },
