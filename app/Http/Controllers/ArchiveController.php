@@ -40,7 +40,7 @@ class ArchiveController extends Controller
             'dj' => [
                 'name' => 'DJ BPX',
                 'isOnAir' => true,
-                'avatarUrl' => 'https://api.dicebear.com/9.x/avataaars/svg?seed=Marcus',
+                'avatarUrl' => '/portrait.svg',
             ],
         ]);
     }

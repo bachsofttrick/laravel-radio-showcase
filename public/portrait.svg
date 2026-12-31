@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Vector portrait">
+  <defs>
+    
+    <linearGradient id="skinMain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2cfb4" />
+      <stop offset="65%" stop-color="#e9bfa0" />
+      <stop offset="100%" stop-color="#dcab89" />
+    </linearGradient>
+    <linearGradient id="neckGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfa07e" />
+      <stop offset="38%" stop-color="#e1b392" />
+      <stop offset="100%" stop-color="#e8be9d" />
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b5b7ba" />
+      <stop offset="55%" stop-color="#a2a5a9" />
+      <stop offset="100%" stop-color="#909498" />
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c201b" />
+      <stop offset="55%" stop-color="#1e1613" />
+      <stop offset="100%" stop-color="#150f0d" />
+    </linearGradient>
+    <radialGradient id="cheekLeft" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#dd9e84" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#dd9e84" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cheekRight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#dd9e84" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#dd9e84" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="upperLip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#be867b" />
+      <stop offset="100%" stop-color="#b1786d" />
+    </linearGradient>
+    <linearGradient id="lowerLip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d49f93" />
+      <stop offset="100%" stop-color="#c0877c" />
+    </linearGradient>
+    <radialGradient id="foreheadHairShade" cx="0.5" cy="0.15" r="0.55">
+      <stop offset="0%" stop-color="#e5b999" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#e5b999" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="clipCanvas">
+      <rect width="400" height="400" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clipCanvas)">
+    
+    <rect width="400" height="400" fill="#ffffff" />
+
+    
+    <path d="M 0,400 L 0,348 C 28,325 76,306 132,298 L 268,298 C 324,306 372,325 400,348 L 400,400 Z" fill="url(#shirtGrad)" />
+    
+    <path d="M 55,332 Q 72,368 62,400" fill="none" stroke="#85898e" stroke-width="2" stroke-opacity="0.35" />
+    <path d="M 345,332 Q 328,368 338,400" fill="none" stroke="#85898e" stroke-width="2" stroke-opacity="0.35" />
+
+    
+    <path d="M 122,299 C 122,362 156,390 200,390 C 244,390 278,362 278,299" fill="none" stroke="#8e9296" stroke-width="11" stroke-linecap="round" />
+    <path d="M 127,299 C 127,358 159,385 200,385 C 241,385 273,358 273,299" fill="none" stroke="#b9bcbf" stroke-width="3" stroke-linecap="round" />
+
+    
+    <path d="M 148,245 L 148,298 C 148,320 130,318 128,322 C 138,366 168,383 200,383 C 232,383 262,366 272,322 C 270,318 252,320 252,298 L 252,245 Z" fill="url(#neckGrad)" />
+    
+    <path d="M 150,275 C 166,296 184,302 200,302 C 216,302 234,296 250,275 C 234,288 218,293 200,293 C 182,293 166,288 150,275 Z" fill="#b98664" opacity="0.45" />
+
+    
+    <path d="M 104,174 C 98,118 120,62 174,47 C 192,42 208,42 226,47 C 280,62 302,118 296,174 C 294,186 287,196 280,200 L 120,200 C 113,196 106,186 104,174 Z" fill="url(#hairGrad)" />
+
+    
+    <g>
+      <path d="M 116,162 C 103,157 98,169 101,188 C 104,205 110,221 119,224 C 123,225 126,222 126,216 L 124,172 Z" fill="#e2b493" stroke="#cca07e" stroke-width="1" />
+      <path d="M 114,171 C 107,171 107,183 111,196 C 113,204 116,210 120,211" fill="none" stroke="#c39271" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 116,183 C 112,186 112,193 116,196" fill="none" stroke="#b98665" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+
+    
+    <g>
+      <path d="M 284,162 C 297,157 302,169 299,188 C 296,205 290,221 281,224 C 277,225 274,222 274,216 L 276,172 Z" fill="#e2b493" stroke="#cca07e" stroke-width="1" />
+      <path d="M 286,171 C 293,171 293,183 289,196 C 287,204 284,210 280,211" fill="none" stroke="#c39271" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 284,183 C 288,186 288,193 284,196" fill="none" stroke="#b98665" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+
+    
+    <path d="M 117,158 C 116,112 146,74 200,74 C 254,74 284,112 283,158 C 283,190 278,220 264,248 C 248,278 225,294 200,294 C 175,294 152,278 136,248 C 122,220 117,190 117,158 Z" fill="url(#skinMain)" />
+
+    
+    <ellipse cx="148" cy="212" rx="28" ry="20" fill="url(#cheekLeft)" />
+    <ellipse cx="252" cy="212" rx="28" ry="20" fill="url(#cheekRight)" />
+
+    
+    <ellipse cx="200" cy="100" rx="52" ry="30" fill="url(#foreheadHairShade)" />
+
+    
+    <path d="M 105,168 C 102,110 128,58 175,46 C 192,42 208,42 225,46 C 272,58 298,110 295,168 C 287,165 282,155 278,144 L 278,176 C 274,166 271,150 268,136 C 266,125 262,118 259,115 C 255,119 253,124 251,126 L 248,116 L 243,125 L 238,113 L 232,123 L 226,112 L 219,122 L 212,111 L 205,121 L 199,110 L 192,121 L 185,112 L 178,122 L 171,113 L 165,124 L 159,115 L 153,126 L 146,116 C 141,118 136,126 132,138 C 129,150 126,166 122,176 L 122,144 C 118,155 113,165 105,168 Z" fill="url(#hairGrad)" />
+
+    
+    <path d="M 164,68 L 169,108 M 176,62 L 179,107 M 188,60 L 189,106 M 199,59 L 199,105 M 210,60 L 209,106 M 222,63 L 219,107 M 234,69 L 229,108" stroke="#c99c7c" stroke-width="1.2" stroke-opacity="0.32" stroke-linecap="round" />
+
+    
+    <path d="M 142,102 L 138,130 M 150,96 L 148,125 M 160,92 L 157,123 M 171,90 L 169,121 M 182,88 L 180,120 M 193,88 L 192,119 M 204,88 L 204,120 M 215,89 L 217,120 M 226,91 L 229,121 M 237,93 L 241,123 M 248,97 L 251,125 M 258,104 L 261,130" stroke="#120c0a" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+
+    
+    <path d="M 129,150 C 143,142 162,140 179,147" fill="none" stroke="#c49473" stroke-width="5" stroke-linecap="round" opacity="0.22" />
+    <path d="M 271,150 C 257,142 238,140 221,147" fill="none" stroke="#c49473" stroke-width="5" stroke-linecap="round" opacity="0.22" />
+
+    
+    <path d="M 126,154 C 138,145 156,143 176,148 C 180,149 182,152 180,154 C 172,153 157,151 142,153 C 134,154 129,156 126,154 Z" fill="#231a16" />
+    <path d="M 274,154 C 262,145 244,143 224,148 C 220,149 218,152 220,154 C 228,153 243,151 258,153 C 266,154 271,156 274,154 Z" fill="#231a16" />
+
+    
+    <g>
+      
+      <path d="M 135,168 C 147,160 165,160 177,169" fill="none" stroke="#9e6d52" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+      
+      <path d="M 136,174 C 146,164 166,164 176,174 C 166,181 146,181 136,174 Z" fill="#faf7f5" />
+      
+      <circle cx="156" cy="172.5" r="7.5" fill="#261712" />
+      <circle cx="156" cy="172.5" r="4" fill="#0d0806" />
+      
+      <circle cx="153.5" cy="170" r="1.8" fill="#ffffff" />
+      <circle cx="158.2" cy="174" r="0.8" fill="#ffffff" opacity="0.7" />
+      
+      <path d="M 134,174 C 145,162.5 167,162.5 178,174.5" fill="none" stroke="#1b120e" stroke-width="2.6" stroke-linecap="round" />
+      
+      <path d="M 139,176 C 148,181 164,181 173,176" fill="none" stroke="#b98769" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 265,168 C 253,160 235,160 223,169" fill="none" stroke="#9e6d52" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+      
+      <path d="M 264,174 C 254,164 234,164 224,174 C 234,181 254,181 264,174 Z" fill="#faf7f5" />
+      
+      <circle cx="244" cy="172.5" r="7.5" fill="#261712" />
+      <circle cx="244" cy="172.5" r="4" fill="#0d0806" />
+      
+      <circle cx="241.5" cy="170" r="1.8" fill="#ffffff" />
+      <circle cx="246.2" cy="174" r="0.8" fill="#ffffff" opacity="0.7" />
+      
+      <path d="M 266,174 C 255,162.5 233,162.5 222,174.5" fill="none" stroke="#1b120e" stroke-width="2.6" stroke-linecap="round" />
+      
+      <path d="M 261,176 C 252,181 236,181 227,176" fill="none" stroke="#b98769" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 189,174 C 187,192 183,205 178,213" fill="none" stroke="#cf9d7a" stroke-width="3" stroke-linecap="round" opacity="0.32" />
+      <path d="M 211,174 C 213,192 217,205 222,213" fill="none" stroke="#cf9d7a" stroke-width="3" stroke-linecap="round" opacity="0.32" />
+      
+      <path d="M 200,176 L 200,206" fill="none" stroke="#f8dec8" stroke-width="5" stroke-linecap="round" opacity="0.4" />
+      
+      <path d="M 180,213 C 175,217 178,223 186,222 C 191,226 209,226 214,222 C 222,223 225,217 220,213" fill="none" stroke="#b88363" stroke-width="1.8" stroke-linecap="round" opacity="0.8" />
+      
+      <ellipse cx="188" cy="219" rx="4.5" ry="2" transform="rotate(-12 188 219)" fill="#7d4f38" opacity="0.72" />
+      <ellipse cx="212" cy="219" rx="4.5" ry="2" transform="rotate(12 212 219)" fill="#7d4f38" opacity="0.72" />
+      
+      <ellipse cx="200" cy="212" rx="6" ry="3.2" fill="#f7dcc6" opacity="0.45" />
+    </g>
+
+    
+    <g>
+      
+      <path d="M 171,246 C 181,239 191,236 196,238 C 199,239 201,239 204,238 C 209,236 219,239 229,246 C 218,248 209,248 200,248 C 191,248 182,248 171,246 Z" fill="url(#upperLip)" />
+      
+      <path d="M 173,247 C 183,257 192,260 200,260 C 208,260 217,257 227,247 C 216,248 208,248 200,248 C 192,248 184,248 173,247 Z" fill="url(#lowerLip)" />
+      
+      <ellipse cx="200" cy="253" rx="11" ry="2.5" fill="#e8bab0" opacity="0.5" />
+      
+      <path d="M 169,245.5 C 180,248.5 191,249 200,249 C 209,249 220,248.5 231,245.5" fill="none" stroke="#8b594d" stroke-width="1.5" stroke-linecap="round" />
+      
+      <path d="M 186,264 C 194,267 206,267 214,264" fill="none" stroke="#c39271" stroke-width="2.2" stroke-linecap="round" opacity="0.45" />
+    </g>
+  </g>
+</svg>

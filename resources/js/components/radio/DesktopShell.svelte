@@ -28,7 +28,7 @@
                     Broadcast Archive
                     <span class="mx-1">›</span>
                     <span class="text-secondary"
-                        >{selectedYear} {archive.show.station}</span
+                        >{archive.show.station} {selectedYear}</span
                     >
                 </p>
 

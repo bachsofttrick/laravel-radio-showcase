@@ -87,7 +87,7 @@
         <p
             class="font-mono text-[10px] tracking-[0.16em] text-muted uppercase"
         >
-            FM Archive · 1989–2011
+            Brian Phan · {new Date().getFullYear()}
         </p>
     </div>
 </aside>

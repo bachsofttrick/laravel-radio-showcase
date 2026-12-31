@@ -11,7 +11,7 @@
         compact?: boolean;
     } = $props();
 
-    const desktopMajorYears = [1989, 1992, 1995, 1998, 2001, 2005, 2008, 2011];
+    const desktopMajorYears = [2001, 2005, 2008, 2011, 2014, 2021, 2024, 2027];
     const desktopTicks = $derived.by(() => {
         const ticks: { year: number; major: boolean; label?: string }[] = [];
 

@@ -1,12 +1,12 @@
 import type { BroadcastDj, BroadcastShow, BroadcastTrack } from '@/types/radio';
 
-export const MIN_YEAR = 1989;
-export const MAX_YEAR = 2011;
+export const MIN_YEAR = 2000;
+export const MAX_YEAR = 2027;
 
 export const dj: BroadcastDj = {
     name: 'DJ BPX',
     isOnAir: true,
-    avatarUrl: 'https://api.dicebear.com/9.x/avataaars/svg?seed=Marcus',
+    avatarUrl: '/portrait.svg',
 };
 
 const STATIONS = [
@@ -137,16 +137,16 @@ function buildTracks(
 }
 
 export function getShowForYear(year: number): BroadcastShow {
-    if (year === 1997) {
+    if (year === 2024) {
         return {
             id: 'show-1997-10-14',
             title: 'Orange Media Network',
             station: 'Orange Media Network, KBVR',
             date: 'Oct 14, 1997',
-            year: 1997.8,
+            year: 2024,
             subtitle: 'DJ BPX · Live Mix · Oct 14, 1997',
             description:
-                'Late-night analog broadcast featuring rare new wave imports, live Brooklyn listener call-ins, and uninterrupted reel-to-reel club transitions.',
+                'Late-night broadcast featuring yours truly from Corvallis, Oregon.',
             elapsedSeconds: 5080,
             totalSeconds: 9000,
             tracks: SEED_TRACKS.map((track) => ({ ...track })),
@@ -178,5 +178,5 @@ export function getShowForYear(year: number): BroadcastShow {
 }
 
 export function getInitialShow(): BroadcastShow {
-    return getShowForYear(1997);
+    return getShowForYear(2024);
 }
