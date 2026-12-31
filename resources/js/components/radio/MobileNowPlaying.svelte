@@ -122,7 +122,7 @@
         <div class="pt-4">
             <RangeSlider
                 value={archive.elapsedSeconds}
-                max={archive.show.totalSeconds}
+                max={archive.totalSeconds}
                 label="Broadcast progress"
                 onInput={(nextValue) => archive.seek(nextValue)}
             />

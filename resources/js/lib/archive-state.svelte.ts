@@ -57,7 +57,10 @@ function getCurrentTrackIndex(show: BroadcastShow): number {
     return foundIndex === -1 ? 0 : foundIndex;
 }
 
-export function getTrackStartSeconds(show: BroadcastShow, trackIndex: number): number {
+export function getTrackStartSeconds(
+    show: BroadcastShow,
+    trackIndex: number,
+): number {
     const durations = show.tracks.map((track) => parseDuration(track.duration));
     const totalTrackSeconds = durations.reduce((sum, value) => sum + value, 0);
     const before = durations
@@ -78,7 +81,8 @@ export class ArchiveState {
 
     tunerYear = $state(getInitialShow().year);
     isPlaying = $state(false);
-    elapsedSeconds = $state(getInitialShow().elapsedSeconds);
+    elapsedSeconds = $state(0);
+    pendingSeekSeconds = $state<number | null>(null);
     volume = $state(0.8);
     isMuted = $state(false);
     isFavorite = $state(false);
@@ -142,9 +146,7 @@ export class ArchiveState {
                       track.station ??
                       this.show.station.replace(/\s+\d.*$/, ''),
                   duration:
-                      track.duration ??
-                      this.durations[trackIndex] ??
-                      '00:00',
+                      track.duration ?? this.durations[trackIndex] ?? '00:00',
                   isCurrent: trackIndex === this.activeTrackIndex,
                   sourceIndex: trackIndex,
                   url: track.url,
@@ -168,21 +170,25 @@ export class ArchiveState {
                 .includes(query),
         );
     });
+    currentTrack = $derived(
+        this.tracks[this.activeTrackIndex] ?? this.tracks[0],
+    );
+    totalSeconds = $derived(
+        parseDuration(this.currentTrack?.duration ?? '00:00'),
+    );
     elapsedClock = $derived(formatClock(this.elapsedSeconds));
-    totalClock = $derived(formatClock(this.show.totalSeconds));
+    totalClock = $derived(formatClock(this.totalSeconds));
     progressPercent = $derived(
-        this.show.totalSeconds > 0
-            ? Math.min(
-                  100,
-                  (this.elapsedSeconds / this.show.totalSeconds) * 100,
-              )
+        this.totalSeconds > 0
+            ? Math.min(100, (this.elapsedSeconds / this.totalSeconds) * 100)
             : 0,
     );
 
     private loadShow(year: number) {
         const nextShow = getShowForYear(year);
 
-        this.elapsedSeconds = nextShow.elapsedSeconds;
+        this.elapsedSeconds = 0;
+        this.pendingSeekSeconds = null;
         this.activeTrackIndex = getCurrentTrackIndex(nextShow);
     }
 
@@ -201,35 +207,15 @@ export class ArchiveState {
         this.isPlaying = !this.isPlaying;
     };
 
-    tick() {
-        if (this.elapsedSeconds >= this.show.totalSeconds) {
-            this.elapsedSeconds = 0;
-
-            return;
-        }
-
-        this.elapsedSeconds += 1;
-    }
-
     seek(seconds: number) {
-        const clamped = Math.min(
-            this.show.totalSeconds,
-            Math.max(0, Math.round(seconds)),
-        );
+        const total = this.totalSeconds;
+        const clamped =
+            total > 0
+                ? Math.min(total, Math.max(0, Math.round(seconds)))
+                : Math.max(0, Math.round(seconds));
 
         this.elapsedSeconds = clamped;
-
-        let trackIndex = 0;
-        for (let i = 0; i < this.tracks.length; i++) {
-            const start = getTrackStartSeconds(this.show, i);
-            if (clamped >= start) {
-                trackIndex = i;
-            } else {
-                break;
-            }
-        }
-
-        this.activeTrackIndex = trackIndex;
+        this.pendingSeekSeconds = clamped;
     }
 
     selectTrack(trackIndex: number) {
@@ -240,11 +226,25 @@ export class ArchiveState {
         }
 
         this.activeTrackIndex = ((trackIndex % bounds) + bounds) % bounds;
-        this.elapsedSeconds = getTrackStartSeconds(
-            this.show,
-            this.activeTrackIndex,
-        );
+        this.elapsedSeconds = 0;
+        this.pendingSeekSeconds = null;
         this.isPlaying = true;
+    }
+
+    setElapsed(seconds: number) {
+        this.elapsedSeconds = Math.max(0, seconds);
+    }
+
+    setTrackDuration(trackIndex: number, seconds: number) {
+        if (this.backendTracks.length === 0) {
+            return;
+        }
+
+        this.durations[trackIndex] = formatDuration(seconds);
+    }
+
+    clearPendingSeek() {
+        this.pendingSeekSeconds = null;
     }
 
     skipTrack(direction: 1 | -1) {

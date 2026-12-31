@@ -27,10 +27,25 @@
         if (url && audioEl.src !== url) {
             audioEl.src = url;
             audioEl.load();
+            archive.setElapsed(0);
             if (archive.isPlaying) {
                 void audioEl.play().catch(() => {});
             }
         }
+    });
+
+    $effect(() => {
+        if (!audioEl) {
+            return;
+        }
+
+        const target = archive.pendingSeekSeconds;
+        if (target === null) {
+            return;
+        }
+
+        audioEl.currentTime = target;
+        archive.clearPendingSeek();
     });
 
     $effect(() => {
@@ -55,17 +70,23 @@
         archive.skipTrack(1);
     }
 
-    $effect(() => {
-        if (!archive.isPlaying) {
+    function handleTimeUpdate() {
+        if (!audioEl) {
             return;
         }
+        archive.setElapsed(audioEl.currentTime);
+    }
 
-        const timer = window.setInterval(() => {
-            archive.tick();
-        }, 1000);
-
-        return () => window.clearInterval(timer);
-    });
+    function handleLoadedMetadata() {
+        if (!audioEl) {
+            return;
+        }
+        archive.setTrackDuration(
+            archive.activeTrackIndex,
+            audioEl.duration,
+        );
+        archive.setElapsed(audioEl.currentTime);
+    }
 </script>
 
 <AppHead title="Orange Media Network">
@@ -81,7 +102,12 @@
     />
 </AppHead>
 
-<audio bind:this={audioEl} onended={handleEnded}></audio>
+<audio
+        bind:this={audioEl}
+        onended={handleEnded}
+        ontimeupdate={handleTimeUpdate}
+        onloadedmetadata={handleLoadedMetadata}
+    ></audio>
 
 <DesktopShell {archive} />
 <MobileNowPlaying {archive} />

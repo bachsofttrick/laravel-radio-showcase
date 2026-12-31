@@ -28,7 +28,7 @@ class ArchiveController extends Controller
         $tracks = array_map(
             static fn (array $track): array => [
                 'title' => $track['title'],
-                'url' => asset($track['file']),
+                'url' => route('radio.file', ['file' => basename($track['file'])]),
                 'date' => $track['date'],
                 'station' => $track['station'],
             ],
