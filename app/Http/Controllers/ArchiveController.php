@@ -11,14 +11,16 @@ class ArchiveController extends Controller
     /**
      * Constant list of the real music files served from public/radio.
      *
-     * @var array<int, array{title: string, file: string, duration: string}>
+     * Duration is read from each file by the browser, so it is not stored here.
+     *
+     * @var array<int, array{title: string, file: string, date: string, station: string}>
      */
     private const TRACKS = [
-        ['title' => 'Season 1 - Episode 1', 'file' => 'radio/s1e1.mp3', 'duration' => '03:45'],
-        ['title' => 'Season 1 - Episode 2', 'file' => 'radio/s1e2.mp3', 'duration' => '04:12'],
-        ['title' => 'Season 1 - Episode 3', 'file' => 'radio/s1e3.mp3', 'duration' => '03:28'],
-        ['title' => 'Season 1 - Episode 4', 'file' => 'radio/s1e4.mp3', 'duration' => '04:05'],
-        ['title' => 'Season 1 - Episode 5', 'file' => 'radio/s1e5.mp3', 'duration' => '03:58'],
+        ['title' => 'Season 1 - Episode 1', 'file' => 'radio/s1e1.mp3', 'date' => 'Nov 1, 2024', 'station' => 'Orange Media Network, KBVR'],
+        ['title' => 'Season 1 - Episode 2', 'file' => 'radio/s1e2.mp3', 'date' => 'Nov 8, 2024', 'station' => 'Orange Media Network, KBVR'],
+        ['title' => 'Season 1 - Episode 3', 'file' => 'radio/s1e3.mp3', 'date' => 'Nov 15, 2024', 'station' => 'Orange Media Network, KBVR'],
+        ['title' => 'Season 1 - Episode 4', 'file' => 'radio/s1e4.mp3', 'date' => 'Nov 22, 2024', 'station' => 'Orange Media Network, KBVR'],
+        ['title' => 'Season 1 - Episode 5', 'file' => 'radio/s1e5.mp3', 'date' => 'Nov 29, 2024', 'station' => 'Orange Media Network, KBVR'],
     ];
 
     public function index(Request $request): Response
@@ -27,7 +29,8 @@ class ArchiveController extends Controller
             static fn (array $track): array => [
                 'title' => $track['title'],
                 'url' => asset($track['file']),
-                'duration' => $track['duration'],
+                'date' => $track['date'],
+                'station' => $track['station'],
             ],
             self::TRACKS,
         );

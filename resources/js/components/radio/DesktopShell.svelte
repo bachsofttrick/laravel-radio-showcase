@@ -37,7 +37,7 @@
                         <h1
                             class="text-[28px] leading-tight font-bold tracking-wide text-primary uppercase"
                         >
-                            The Nightfly Sessions
+                            Orange Media Network
                         </h1>
                         <p class="mt-1 text-[13px] text-secondary">
                             {archive.show.subtitle}

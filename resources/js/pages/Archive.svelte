@@ -62,7 +62,7 @@
     });
 </script>
 
-<AppHead title="The Nightfly Sessions">
+<AppHead title="Orange Media Network">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
         rel="preconnect"

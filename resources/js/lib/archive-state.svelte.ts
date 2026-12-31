@@ -18,6 +18,17 @@ export const NAV_ITEMS = [
 
 export type NavLabel = (typeof NAV_ITEMS)[number]['label'];
 
+export function formatDuration(seconds: number): string {
+    if (!Number.isFinite(seconds) || seconds < 0) {
+        return '00:00';
+    }
+
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+
+    return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
 export function parseDuration(duration: string): number {
     return duration
         .split(':')
@@ -46,7 +57,7 @@ function getCurrentTrackIndex(show: BroadcastShow): number {
     return foundIndex === -1 ? 0 : foundIndex;
 }
 
-function getTrackStartSeconds(show: BroadcastShow, trackIndex: number): number {
+export function getTrackStartSeconds(show: BroadcastShow, trackIndex: number): number {
     const durations = show.tracks.map((track) => parseDuration(track.duration));
     const totalTrackSeconds = durations.reduce((sum, value) => sum + value, 0);
     const before = durations
@@ -63,6 +74,7 @@ function getTrackStartSeconds(show: BroadcastShow, trackIndex: number): number {
 export class ArchiveState {
     dj: BroadcastDj;
     backendTracks = $state<BackendTrack[]>([]);
+    durations = $state<Record<number, string>>({});
 
     tunerYear = $state(getInitialShow().year);
     isPlaying = $state(false);
@@ -80,6 +92,42 @@ export class ArchiveState {
     constructor(tracks: BackendTrack[] = [], djProfile: BroadcastDj = dj) {
         this.dj = djProfile;
         this.backendTracks = tracks;
+
+        tracks.forEach((track, index) => {
+            if (track.duration) {
+                this.durations[index] = track.duration;
+
+                return;
+            }
+
+            this.loadDuration(track.url, index);
+        });
+    }
+
+    private loadDuration(url: string, index: number) {
+        if (typeof window === 'undefined') {
+            return;
+        }
+
+        const audio = new Audio();
+        audio.preload = 'metadata';
+        audio.src = url;
+
+        const handleLoaded = () => {
+            this.durations[index] = formatDuration(audio.duration);
+            cleanup();
+        };
+        const handleError = () => {
+            this.durations[index] = '00:00';
+            cleanup();
+        };
+        const cleanup = () => {
+            audio.removeEventListener('loadedmetadata', handleLoaded);
+            audio.removeEventListener('error', handleError);
+        };
+
+        audio.addEventListener('loadedmetadata', handleLoaded);
+        audio.addEventListener('error', handleError);
     }
 
     selectedYear = $derived(getSelectedYear(this.tunerYear));
@@ -89,9 +137,14 @@ export class ArchiveState {
             ? this.backendTracks.map((track, trackIndex) => ({
                   index: `${String(trackIndex + 1).padStart(2, '0')}.`,
                   title: track.title,
-                  date: this.show.date,
-                  station: this.show.station.replace(/\s+\d.*$/, ''),
-                  duration: track.duration ?? '00:00',
+                  date: track.date ?? this.show.date,
+                  station:
+                      track.station ??
+                      this.show.station.replace(/\s+\d.*$/, ''),
+                  duration:
+                      track.duration ??
+                      this.durations[trackIndex] ??
+                      '00:00',
                   isCurrent: trackIndex === this.activeTrackIndex,
                   sourceIndex: trackIndex,
                   url: track.url,
@@ -159,10 +212,24 @@ export class ArchiveState {
     }
 
     seek(seconds: number) {
-        this.elapsedSeconds = Math.min(
+        const clamped = Math.min(
             this.show.totalSeconds,
             Math.max(0, Math.round(seconds)),
         );
+
+        this.elapsedSeconds = clamped;
+
+        let trackIndex = 0;
+        for (let i = 0; i < this.tracks.length; i++) {
+            const start = getTrackStartSeconds(this.show, i);
+            if (clamped >= start) {
+                trackIndex = i;
+            } else {
+                break;
+            }
+        }
+
+        this.activeTrackIndex = trackIndex;
     }
 
     selectTrack(trackIndex: number) {

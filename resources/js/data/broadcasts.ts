@@ -10,15 +10,15 @@ export const dj: BroadcastDj = {
 };
 
 const STATIONS = [
-    'Wave 88.3',
-    'Metro FM 104.5',
-    'KXPR 94.7',
-    'Nightwave 98.7',
-    'Pulse FM 101.9',
+    'Orange Media Network, KBVR',
+    'Orange Media Network, KBVR',
+    'Orange Media Network, KBVR',
+    'Orange Media Network, KBVR',
+    'Orange Media Network, KBVR',
 ];
 
 const SHOW_TITLES = [
-    'The Nightfly Sessions',
+    'Orange Media Network',
     'Midnight Static',
     'After Hours Club Mix',
     'Neon Reel Transmissions',
@@ -69,7 +69,7 @@ const SEED_TRACKS: BroadcastTrack[] = [
         index: '01.',
         title: 'Station ID & Intro · DJ Marcus Vance',
         date: 'Oct 14, 1997',
-        station: 'Metro FM',
+        station: 'KBVR',
         duration: '02:15',
         isCurrent: false,
     },
@@ -77,7 +77,7 @@ const SEED_TRACKS: BroadcastTrack[] = [
         index: '02.',
         title: 'New Wave Set: The Clash, New Order',
         date: 'Oct 14, 1997',
-        station: 'Metro FM',
+        station: 'KBVR',
         duration: '24:30',
         isCurrent: false,
     },
@@ -85,7 +85,7 @@ const SEED_TRACKS: BroadcastTrack[] = [
         index: '03.',
         title: 'The Nightfly Live Mix (Current Segment)',
         date: 'Oct 14, 1997',
-        station: 'Metro FM',
+        station: 'KBVR',
         duration: '32:45',
         isCurrent: true,
     },
@@ -93,7 +93,7 @@ const SEED_TRACKS: BroadcastTrack[] = [
         index: '04.',
         title: 'Caller Request: Sarah from Brooklyn',
         date: 'Oct 14, 1997',
-        station: 'Metro FM',
+        station: 'KBVR',
         duration: '05:10',
         isCurrent: false,
     },
@@ -101,7 +101,7 @@ const SEED_TRACKS: BroadcastTrack[] = [
         index: '05.',
         title: 'Synth-Pop & Club Beat Transition',
         date: 'Oct 14, 1997',
-        station: 'Metro FM',
+        station: 'KBVR',
         duration: '18:20',
         isCurrent: false,
     },
@@ -140,8 +140,8 @@ export function getShowForYear(year: number): BroadcastShow {
     if (year === 1997) {
         return {
             id: 'show-1997-10-14',
-            title: 'The Nightfly Sessions',
-            station: 'Metro FM 104.5',
+            title: 'Orange Media Network',
+            station: 'Orange Media Network, KBVR',
             date: 'Oct 14, 1997',
             year: 1997.8,
             subtitle: 'DJ Marcus Vance · Live Mix & Call-ins · Oct 14, 1997',

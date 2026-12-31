@@ -28,7 +28,7 @@
         </div>
         <div class="min-w-0">
             <p class="truncate text-[13px] font-medium text-primary">
-                Nightfly Sessions
+                Orange Media Network
             </p>
             <p class="truncate text-[12px] text-secondary">
                 {archive.dj.name}

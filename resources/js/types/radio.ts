@@ -12,6 +12,8 @@ export interface BackendTrack {
     title: string;
     url: string;
     duration?: string;
+    date?: string;
+    station?: string;
 }
 
 export interface BroadcastDj {
