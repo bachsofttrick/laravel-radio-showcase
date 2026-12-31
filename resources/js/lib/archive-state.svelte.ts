@@ -81,7 +81,7 @@ export class ArchiveState {
     isPlaying = $state(false);
     elapsedSeconds = $state(0);
     pendingSeekSeconds = $state<number | null>(null);
-    volume = $state(0.8);
+    volume = $state(1);
     isMuted = $state(false);
     isFavorite = $state(false);
     isShuffled = $state(false);
